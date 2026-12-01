@@ -50,3 +50,23 @@ ids.parallelStream().map(this::load).toList();  // блокирующий I/O н
 - Правило для code review: шаг, который блокирует (`join`, синхронный I/O), никогда не должен стоять в `parallelStream()`.
 
 Ещё одно реальное ограничение — размер fan-out. 10 000 id дают 10 000 задач в `@Async` пуле: очередь и rejection policy начинают играть роль. Это уже тема тюнинга пула.
+
+Коротко, а подробно разберём потом.
+
+**`parallelStream()` + синхронный `load` в `map` — опасно:**
+```java
+ids.parallelStream().map(id -> loadSync(id)).toList();
+```
+- Блокирующий I/O идёт на `ForkJoinPool.commonPool()`.
+- Параллельность примерно равна числу ядер, а не числу запросов. На 8 ядрах ~8 одновременных вызовов, остальные ждут.
+- Пока запросы идут, common pool занят на всю JVM: тормозят чужие parallel streams и `supplyAsync` без executor.
+- На тестах с маленьким списком всё работает. Проблема видна только под нагрузкой.
+
+**Обёртка в future — зависит от того, передан ли executor:**
+```java
+ids.stream().map(id -> CompletableFuture.supplyAsync(() -> loadSync(id))).toList();           // ❌ тот же common pool
+ids.stream().map(id -> CompletableFuture.supplyAsync(() -> loadSync(id), ioPool)).toList();   // ✅ свой пул для I/O
+```
+Второй вариант — нормальный способ. Это то же самое, что `@Async`, только без Spring: свой пул для I/O, все задачи стартуют сразу, потом `allOf`.
+
+**Обёртка в future + `parallelStream()`** — `parallel` здесь лишний: раздача задач и так мгновенная. Он не опасен, только если executor передан явно.
