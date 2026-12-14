@@ -8,22 +8,23 @@
 
 ## 1. The chain
 
-**The picture to remember:** inside the product → its edges → the problems at the edges → making problems visible → the next team.
+**The picture to remember:** inside the product → its edges → the problems at the edges → consistency and reliability → easy to support → the next team.
 
 | # | Keyword | What you say | Bridge to the next link |
 |---|---|---|---|
 | 1 | **Engineer** | About 20 years in IT, 18 as a developer. Master's degree in engineering (NSTU). | — |
 | 2 | **Core** | 2014: BrandMaker's team in Russia, the core of the product. 2016: moved to Karlsruhe. | *"So I learned the product from the inside."* · *"That move defined the next ten years of my career."* |
 | 3 | **Integration** | Integration team: connecting the product to the systems of customers like IKEA, Amazon and Deutsche Bank. I designed the integrations. | *"Integration is where the hard problems are…"* |
-| 4 | **Hard cases** | Many systems, every team looks only at its own part. I followed the logic end to end. | *"That taught me my strongest skill…"* |
-| 5 | **Easy to support** | Validations and clear status information, so business users can see and fix problems themselves. | *"I also grew as a colleague…"* |
-| 6 | **Last one kept → Next** | Product closed, all European teams closed, I was the last developer kept. Now looking for… | — |
+| 4 | **Hard cases** | Many systems, every team looks only at its own part. I was the one who followed the logic end to end. | *"That's how I got deep into two areas…"* |
+| 5 | **Consistency and reliability** | Consistency: in the database and between systems. Reliability: avoid retry storms, on the client and on the server. | *"And I build systems that are easy to support…"* |
+| 6 | **Easy to support** | Validations and clear status information, so business users can see and fix problems themselves. | *"I also grew as a colleague…"* |
+| 7 | **Last one kept → Next** | Product closed, all European teams closed, I was the last developer kept. Now looking for… Observability is my next step. | — |
 
 If you lose your place: think of the next keyword, say its bridge sentence, and the story continues.
 
 ---
 
-## 2. Full version, link by link (about 2 minutes at a calm pace; 2.5 minutes with the tech lines)
+## 2. Full version, link by link (about 2 minutes at a calm pace; about 3 minutes with the tech lines)
 
 Lines marked **(tech)** are for the technical team. Skip them with HR.
 
@@ -63,29 +64,51 @@ We also moved our components from a big JEE monolith to Spring-based microservic
 
 Integration is where the hard problems are, because many systems are involved,
 and each team looks only at its own part.
-When nobody could find the cause, I followed the logic from start to end and found where it really broke.
+When nobody could find the cause, I was the person who followed the logic from start to end and found where it really broke.
 
 </details>
 
-### 5 · Easy to support
+### 5 · Consistency and reliability
 <details><summary>Show answer</summary>
 
-That taught me my strongest skill: building systems that are easy to support.
-I added validations and clear status information, so even business users could see what went wrong,
-and often fix it without calling support.
+That's how I got deep into two areas: data consistency and reliability.
+
+**(tech)** On consistency, I worked on two levels.
+Inside the database, I dealt with race conditions.
+I know where isolation levels help, and where you need more, like locking or a unique constraint.
+Between systems, there is no shared transaction.
+So I solved dual writes with the outbox pattern, and made every step idempotent, so it's safe to repeat.
+
+**(tech)** On reliability, the key for me is not just retrying.
+Careless retries make things worse: a retry storm can overload a service that is already struggling.
+So on the client side, I use exponential back-off with jitter, and circuit breakers.
+And on the server side, back-pressure and load shedding, so the service protects itself.
+For example, a Kafka consumer pulls only as fast as it can process.
 
 </details>
 
-### 6 · Last one kept → Next
+### 6 · Easy to support
+<details><summary>Show answer</summary>
+
+And I build systems that are easy to support:
+clear validations and status information, so business users can see what went wrong and often fix it themselves.
+
+</details>
+
+### 7 · Last one kept → Next
 <details><summary>Show answer</summary>
 
 I also grew as a colleague: I mentored juniors, and I learned to disagree openly but respectfully.
 This year the owners closed the BrandMaker product and all teams in Europe,
 and I was the last developer they kept.
-Now I'm looking for a team that takes on hard problems.
-A team where I can use my experience to make systems reliable and easy to support.
-And a team where I can keep growing, not only use what I already know:
-I'd like to go deeper into distributed systems and work more with the cloud.
+Now I'm looking for a team that takes on hard problems,
+where I can use my experience to make systems reliable,
+and where I can keep growing: I'd like to go deeper into distributed systems and the cloud.
+
+**(tech)** I work with metrics in Micrometer, Prometheus and Grafana,
+and observability is the area where I want to go deeper next.
+
+I'm happy to go deeper into any of these topics.
 
 </details>
 
